@@ -1,0 +1,219 @@
+/* ECOVALOR - Palette 12 Couleurs - DESIGN RESPONSIVE MOBILE & DESKTOP */
+:root {
+    --c1-forest: #1b5e20;      /* Profondeur */
+    --c2-moss: #2e7d32;        /* Vocation */
+    --c3-sprout: #4caf50;      /* Croissance */
+    --c4-herb: #81c784;        /* Détails */
+    --c5-lime: #d4e157;        /* Azote */
+    --c6-earth: #4e342e;       /* Carbone */
+    --c7-clay: #8d6e63;        /* Terreux */
+    --c8-sand: #d7ccc8;        /* Papier Recyclé */
+    --c9-sun: #fbc02d;         /* Vitalité */
+    --c10-rust: #bf360c;       /* Minéraux */
+    --c11-slate: #263238;      /* Texte */
+    --c12-mist: #f1f8e9;       /* Fond Bio */
+    
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent; /* Désactive le flash bleu sur mobile */
+}
+
+body {
+    background-color: var(--c12-mist);
+    background-image: url("https://www.transparenttextures.com/patterns/pinstriped-suit.png");
+    color: var(--c11-slate);
+    line-height: 1.6;
+    overflow-x: hidden; /* Empêche le défilement horizontal sur mobile */
+}
+
+/* NAVIGATION RESPONSIVE */
+nav {
+    background-color: var(--c1-forest);
+    color: white;
+    padding: 0.8rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 4px solid var(--c5-lime);
+}
+
+.logo { 
+    font-size: 1.4rem; 
+    font-weight: 900; 
+    color: var(--c5-lime);
+    white-space: nowrap;
+}
+
+/* Menu Burger pour Mobile */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 10px;
+}
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+.nav-links { 
+    display: flex; 
+    gap: 1.5rem; 
+    list-style: none; 
+}
+.nav-links a { 
+    color: white; 
+    text-decoration: none; 
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+/* HERO SECTION ADAPTATIVE */
+.hero {
+    background: linear-gradient(rgba(27, 94, 32, 0.85), rgba(78, 52, 46, 0.85)), url('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 5rem 1.5rem 8rem;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+}
+
+.hero h1 { font-size: 2.2rem; margin-bottom: 1rem; }
+.hero p { font-size: 1rem; max-width: 600px; margin: 0 auto 2rem; }
+
+/* CONTENEUR & CARTES */
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 1.5rem; 
+}
+.section { display: none; padding-bottom: 4rem; }
+.section.active { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.card {
+    background: var(--c8-sand);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--shadow-soft);
+    border-left: 6px solid var(--c6-earth);
+    margin-top: -50px;
+    position: relative;
+}
+
+/* GRILLES RESPONSIVES */
+.science-grid, .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.science-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px dashed var(--c4-herb);
+    text-align: center;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid var(--c8-sand);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-img { 
+    height: 180px; 
+    background: var(--c12-mist);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+}
+
+.product-content { padding: 1.2rem; flex-grow: 1; }
+
+/* BOUTONS ADAPTÉS AU TACTILE */
+button {
+    background-color: var(--c2-moss);
+    color: white;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    width: 100%; /* Boutons pleine largeur sur mobile par défaut */
+    margin-bottom: 0.5rem;
+}
+
+button:active { transform: scale(0.98); }
+
+.btn-outline { background: transparent; border: 2px solid var(--c2-moss); color: var(--c2-moss); }
+.btn-danger { background: var(--c10-rust); }
+
+/* TABLES RESPONSIVES (Scroll horizontal sur mobile) */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 600px; /* Force le scroll sur petit écran */
+    border-collapse: collapse;
+    background: white;
+}
+
+th { background: var(--c6-earth); color: white; padding: 1rem; text-align: left; font-size: 0.8rem; }
+td { padding: 1rem; border-bottom: 1px solid var(--c12-mist); font-size: 0.9rem; }
+
+/* MEDIA QUERIES POUR MOBILE (Écrans < 768px) */
+@media (max-width: 768px) {
+    .menu-toggle { display: flex; } /* Affiche le bouton burger */
+    
+    .nav-links {
+        display: none; /* Cache le menu par défaut */
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--c1-forest);
+        padding: 1rem 0;
+        border-bottom: 4px solid var(--c5-lime);
+        box-shadow: 0 10px 10px rgba(0,0,0,0.2);
+    }
+    
+    .nav-links.mobile-open { display: flex; } /* Affiche quand on clique */
+    
+    .hero h1 { font-size: 1.8rem; }
+    .hero { padding: 3rem 1rem 6rem; }
+    
+    .card { padding: 1.2rem; }
+    
+    .product-grid { grid-template-columns: 1fr; } /* Une seule colonne sur mobile */
+}
+
+.hidden { display: none; }

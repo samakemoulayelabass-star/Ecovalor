@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoValor | Science du Sol & Valorisation Organique</title>
+    <link rel="stylesheet" href="Ecovalor.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🌿 ECOVALOR</div>
+        <ul class="nav-links">
+            <li><a onclick="showSection('accueil')">Notre Vision</a></li>
+            <li><a onclick="showSection('catalogue')">Expertise Produits</a></li>
+            <li id="nav-cart"><a onclick="showSection('panier')">Panier (<span id="cart-count">0</span>)</a></li>
+            <li id="nav-admin" class="hidden"><a onclick="showSection('admin')">Laboratoire</a></li>
+            <li id="nav-login"><a onclick="showSection('auth')">Connexion</a></li>
+            <li id="nav-user" class="hidden"><span id="user-name"></span> <a onclick="logout()" style="margin-left:15px; color:var(--c5-lime);">Déconnexion</a></li>
+        </ul>
+    </nav>
+
+    <section id="accueil" class="section active">
+        <div class="hero">
+            <h1>L'Équilibre Naturel par la Science</h1>
+            <p><strong>EcoValor</strong> redéfinit la fertilisation. Nous utilisons la science du compostage pour transformer les déchets organiques en nutriments biodisponibles.</p>
+            <button onclick="showSection('catalogue')">Explorer nos Solutions</button>
+        </div>
+        <div class="container" style="max-width:1200px; margin:0 auto; padding:0 2rem;">
+            <div class="card" style="margin-top:-80px; position:relative;">
+                <h2 style="color:var(--c1-forest); font-size:2.5rem; margin-bottom:1.5rem;">Notre Vocation : Le Cycle Infini</h2>
+                <p style="font-size:1.2rem;">Chaque déchet organique est une promesse de vie. Notre vision repose sur l'économie circulaire : collecter localement, transformer scientifiquement et nourrir durablement.</p>
+            </div>
+            <div class="science-grid">
+                <div class="science-item"><h3>🔬 Maîtrise C/N</h3><p>Équilibre parfait entre azote et carbone.</p></div>
+                <div class="science-item"><h3>🌀 Aération</h3><p>Oxygénation contrôlée sans odeur.</p></div>
+                <div class="science-item"><h3>🌍 Impact Zéro</h3><p>100% issu du recyclage local.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" style="max-width:1200px; margin:0 auto; padding:0 2rem;">
+        <section id="auth" class="section">
+            <div class="card" id="login-form" style="max-width:500px; margin:0 auto;">
+                <h2>Accès Partenaire</h2>
+                <input type="email" id="login-email" placeholder="admin@ecovalor.com" style="width:100%; padding:1rem; margin:1rem 0;">
+                <input type="password" id="login-pass" placeholder="password" style="width:100%; padding:1rem; margin:1rem 0;">
+                <button onclick="login()" style="width:100%;">Se connecter</button>
+            </div>
+        </section>
+
+        <section id="catalogue" class="section">
+            <h2 style="text-align:center; margin-bottom:3rem; font-size:3rem; color:var(--c1-forest);">Gamme Fertilisante</h2>
+            <div id="product-list" class="product-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:2.5rem;"></div>
+        </section>
+
+        <section id="product-details" class="section">
+            <button onclick="showSection('catalogue')">← Retour</button>
+            <div id="details-content" class="card" style="margin-top:2rem;"></div>
+        </section>
+
+        <section id="panier" class="section">
+            <h2>Votre Sélection</h2>
+            <div id="cart-items"></div>
+            <div id="cart-summary" class="card" style="max-width:400px; margin:2rem 0 0 auto;">
+                <h3>Total: <span id="cart-total">0</span> €</h3>
+                <button onclick="checkout()" style="width:100%; margin-top:1rem;">Commander</button>
+            </div>
+        </section>
+
+        <section id="admin" class="section">
+            <h2>Laboratoire EcoValor</h2>
+            <table style="margin-top:2rem;"><thead id="admin-product-list"></thead></table>
+            <h3 style="margin-top:4rem;">Commandes Clients</h3>
+            <table><tbody id="admin-order-list"></tbody></table>
+        </section>
+    </div>
+
+    <script>
+        let products = [
+            { id: 1, name: "Nitro-Plus (Vert)", price: 35, desc: "Riche en azote biodisponible.", icon: "🌿", tag: "Azote" },
+            { id: 2, name: "Carbo-Fix (Brun)", price: 29, desc: "Fixation du carbone et structure.", icon: "🪵", tag: "Carbone" },
+            { id: 3, name: "Compost Mûr", price: 45, desc: "Équilibre C/N parfait de 25:1.", icon: "🍃", tag: "Complet" }
+        ];
+        let cart = [], orders = [], currentUser = null;
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'catalogue') renderCatalogue();
+            if(id === 'panier') renderCart();
+            if(id === 'admin') renderAdmin();
+        }
+
+        function login() {
+            const email = document.getElementById('login-email').value;
+            currentUser = { name: email.split('@')[0], role: email.includes("admin") ? "admin" : "client" };
+            updateUI(); showSection('accueil');
+        }
+
+        function logout() { currentUser = null; updateUI(); showSection('accueil'); }
+
+        function updateUI() {
+            const isLogged = currentUser !== null;
+            document.getElementById('nav-login').classList.toggle('hidden', isLogged);
+            document.getElementById('nav-user').classList.toggle('hidden', !isLogged);
+            document.getElementById('nav-admin').classList.toggle('hidden', !(isLogged && currentUser.role === 'admin'));
+            if (isLogged) document.getElementById('user-name').innerText = currentUser.name;
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        function renderCatalogue() {
+            document.getElementById('product-list').innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div style="font-size:5rem; text-align:center; padding:2rem; background:var(--c12-mist);">${p.icon}</div>
+                    <div style="padding:2rem;">
+                        <span style="background:var(--c5-lime); padding:4px 10px; border-radius:20px; font-size:0.7rem;">${p.tag}</span>
+                        <h3>${p.name}</h3><p>${p.price} €</p>
+                        <button onclick="addToCart(${p.id})" style="width:100%; margin-top:1rem;">Acheter</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function addToCart(id) { cart.push(products.find(p => p.id === id)); updateUI(); alert("Ajouté !"); }
+
+        function renderCart() {
+            const list = document.getElementById('cart-items');
+            if (cart.length === 0) { list.innerHTML = "<p>Vide</p>"; return; }
+            let total = 0;
+            list.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `<div class="card" style="margin-bottom:1rem; display:flex; justify-content:space-between;"><span>${item.name}</span><span>${item.price} €</span></div>`;
+            }).join('');
+            document.getElementById('cart-total').innerText = total;
+        }
+
+        function checkout() { alert("Merci !"); cart = []; updateUI(); showSection('accueil'); }
+
+        function renderAdmin() {
+            document.getElementById('admin-product-list').innerHTML = products.map(p => `<tr><td>${p.name}</td><td>${p.price} €</td></tr>`).join('');
+        }
+
+        window.onload = () => { renderCatalogue(); updateUI(); };
+    </script>
+</body>
+</html>
